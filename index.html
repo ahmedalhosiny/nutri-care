@@ -99,7 +99,7 @@ const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtD=iso=>{if(!iso)return'';try{const d=new Date(iso);return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return iso}};
 const fmtT=iso=>{try{const d=new Date(iso);return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}catch(e){return''}};
-function header(sub){return `<header class="top"><div class="logo">🥗</div><div><h1>نيوتري كير</h1><div class="sub">د. يارا مصطفي الألفي — صيدلانية، أخصائية تغذية علاجية${sub?' · '+esc(sub):''}</div></div><span class="badge-v">${VER}</span></header>`}
+function header(sub){return `<header class="top"><div class="logo">🥗</div><div><h1>نيوتري كير</h1><div class="sub">د. يارا مصطفي الألفي — صيدلانية، أخصائية تغذية علاجية${sub?' · '+esc(sub):''}</div></div><span class="badge-v">${VER}</span></header><div style="background:rgba(217,180,91,.14);border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700;text-align:center;margin:0 16px">نسخة تجريبية للعرض — كل البيانات المعروضة وهمية</div>`}
 async function api(path,opts){opts=opts||{};opts.headers=opts.headers||{};opts.headers['content-type']='application/json';
   const t=localStorage.getItem('nc_sess');if(t)opts.headers['authorization']='Bearer '+t;
   const r=await fetch(API+path,opts);const d=await r.json().catch(()=>({error:'مشكلة في الاتصال'}));
